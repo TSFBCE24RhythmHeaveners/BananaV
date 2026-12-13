@@ -9,7 +9,7 @@
 <h1 align="center">BananaV</h1>
 
 <p align="center">
-  <strong>A free and open-source video editor for Windows, macOS and Linux, written in Rust.</strong>
+  <strong>A free and open-source video editor for Windows, macOS and Linux, written in Rust; the closest alternative to VEGAS Pro.</strong>
 </p>
 
 <p align="center">
