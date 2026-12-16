@@ -471,7 +471,7 @@ const WAVE: &[Spec] = &[
         c"Vertical phase",
         0.0,
         0.0,
-        1.0,
+        6.2832,
         c"Where the waves are.",
     ),
     Spec::Number(
@@ -479,7 +479,7 @@ const WAVE: &[Spec] = &[
         c"Horizontal phase",
         0.0,
         0.0,
-        1.0,
+        6.2832,
         c"Where the waves are.",
     ),
 ];
@@ -4317,9 +4317,7 @@ mod tests {
     #[test]
     fn tv_simulator_uses_processor_for_tiled_edges() {
         let s = Vals::of(Kind::TvSimulator.specs(), &|spec| spec.default());
-        assert!(
-            Kind::TvSimulator.card_plan(&s, [32.0, 18.0], 0.0).is_none()
-        );
+        assert!(Kind::TvSimulator.card_plan(&s, [32.0, 18.0], 0.0).is_none());
     }
 
     /// VEGAS's Defocus: a light spread over its iris, as much light as
