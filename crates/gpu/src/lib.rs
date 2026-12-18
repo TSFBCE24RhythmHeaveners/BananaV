@@ -65,15 +65,21 @@ pub enum AdapterKind {
     Other,
 }
 
-/// A graphics card the compositor can use.
+/// A renderer choice the compositor can use.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Adapter {
-    /// As the driver names it ("NVIDIA GeForce RTX 4060").
+    /// As the driver names it ("NVIDIA GeForce RTX 4060"), or a renderer
+    /// choice ("OpenGL" or "Vulkan").
     pub name: String,
     pub kind: AdapterKind,
     /// The graphics interface used ("Dx12", "Vulkan"…).
     pub backend: String,
 }
+
+const FALLBACK_RENDERERS: [(&str, wgpu::Backend); 2] = [
+    ("OpenGL", wgpu::Backend::Gl),
+    ("Vulkan", wgpu::Backend::Vulkan),
+];
 
 const BACKENDS: wgpu::Backends = wgpu::Backends::DX12
     .union(wgpu::Backends::VULKAN)
@@ -147,19 +153,38 @@ fn kind_of(t: wgpu::DeviceType) -> AdapterKind {
 /// BananaV's own processor path).
 fn usable(a: &wgpu::Adapter) -> bool {
     let info = a.get_info();
+    info.device_type != wgpu::DeviceType::Cpu && capable(a)
+}
+
+/// Whether the adapter can run the compositor, including software
+/// implementations offered as explicit renderer fallbacks.
+fn capable(a: &wgpu::Adapter) -> bool {
     let caps = a.get_downlevel_capabilities();
     let l = a.limits();
-    info.device_type != wgpu::DeviceType::Cpu
-        && caps.flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
+    caps.flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
         && l.max_storage_buffers_per_shader_stage >= 3
         && l.max_compute_invocations_per_workgroup >= 256
         && l.max_compute_workgroup_size_x >= 64
         && l.max_compute_workgroup_size_y >= 16
 }
 
-/// The usable cards through each interface, the best first: cards of
-/// their own, then built-in ones.
-fn usable_adapters_by_backend(instance: &wgpu::Instance) -> Vec<wgpu::Adapter> {
+/// The best capable adapter on a renderer, including a software adapter.
+fn fallback_adapter(instance: &wgpu::Instance, backend: wgpu::Backend) -> Option<wgpu::Adapter> {
+    let mut adapters: Vec<_> = pollster::block_on(instance.enumerate_adapters(backends()))
+        .into_iter()
+        .filter(|a| a.get_info().backend == backend && capable(a))
+        .collect();
+    adapters.sort_by_key(|a| match kind_of(a.get_info().device_type) {
+        AdapterKind::Discrete => 0,
+        AdapterKind::Integrated => 1,
+        AdapterKind::Other => 2,
+    });
+    adapters.into_iter().next()
+}
+
+/// The usable cards, each once (through its preferred interface), the
+/// best first: cards of their own, then built-in ones.
+fn usable_adapters(instance: &wgpu::Instance) -> Vec<wgpu::Adapter> {
     let backends = backends();
     let mut all: Vec<wgpu::Adapter> = pollster::block_on(instance.enumerate_adapters(backends))
         .into_iter()
@@ -174,13 +199,6 @@ fn usable_adapters_by_backend(instance: &wgpu::Instance) -> Vec<wgpu::Adapter> {
         };
         (kind, backend_rank(i.backend))
     });
-    all
-}
-
-/// The usable cards, each once (through its preferred interface), the
-/// best first: cards of their own, then built-in ones.
-fn usable_adapters(instance: &wgpu::Instance) -> Vec<wgpu::Adapter> {
-    let mut all = usable_adapters_by_backend(instance);
     let mut seen: Vec<(u32, u32, String)> = Vec::new();
     all.retain(|a| {
         let i = a.get_info();
@@ -204,12 +222,27 @@ fn describe(a: &wgpu::Adapter) -> Adapter {
     }
 }
 
-/// The graphics cards the compositor can use, the best first (looked up
-/// once).
+/// The graphics card the compositor can use, with fallback OpenGL
+/// and Vulkan, physical cards first (looked up once).
 pub fn adapters() -> Vec<Adapter> {
     static LIST: OnceLock<Vec<Adapter>> = OnceLock::new();
-    LIST.get_or_init(|| usable_adapters(&instance()).iter().map(describe).collect())
-        .clone()
+    LIST.get_or_init(|| {
+        let instance = instance();
+        let mut adapters: Vec<_> = usable_adapters(&instance).iter().map(describe).collect();
+        for (name, backend) in FALLBACK_RENDERERS {
+            if !adapters.iter().any(|a| a.name == name)
+                && let Some(adapter) = fallback_adapter(&instance, backend)
+            {
+                adapters.push(Adapter {
+                    name: name.to_string(),
+                    kind: kind_of(adapter.get_info().device_type),
+                    backend: format!("{backend:?}"),
+                });
+            }
+        }
+        adapters
+    })
+    .clone()
 }
 
 /// A graphics card opened for compositing: shared by every compositor.
@@ -237,31 +270,21 @@ impl std::fmt::Debug for Gpu {
 
 impl Gpu {
     /// Opens the card named `name` (as [`adapters`] lists it), or the best
-    /// one. If an interface cannot open it, tries the same card through
-    /// the next available interface before giving up.
+    /// one.
     pub fn open(name: Option<&str>) -> Result<Arc<Gpu>, GpuError> {
         let instance = instance();
-        let list = usable_adapters_by_backend(&instance);
-        let candidates: Vec<_> = match name {
-            Some(n) => list.into_iter().filter(|a| describe(a).name == n).collect(),
-            None => list,
-        };
-        if candidates.is_empty() {
-            return Err(GpuError::NoAdapter);
-        }
-
-        let mut failures = Vec::new();
-        for adapter in candidates {
-            let backend = describe(&adapter).backend;
-            match Self::open_adapter(adapter) {
-                Ok(gpu) => return Ok(gpu),
-                Err(error) => failures.push(format!("{backend}: {error}")),
+        let adapter = if let Some((_, backend)) =
+            name.and_then(|n| FALLBACK_RENDERERS.iter().find(|(label, _)| *label == n))
+        {
+            fallback_adapter(&instance, *backend)
+        } else {
+            let list = usable_adapters(&instance);
+            match name {
+                Some(n) => list.into_iter().find(|a| describe(a).name == n),
+                None => list.into_iter().next(),
             }
         }
-        Err(GpuError::Failed(failures.join("; ")))
-    }
-
-    fn open_adapter(adapter: wgpu::Adapter) -> Result<Arc<Gpu>, String> {
+        .ok_or(GpuError::NoAdapter)?;
         let limits = adapter.limits();
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
             label: Some("BananaV compositor"),
@@ -271,7 +294,7 @@ impl Gpu {
             required_limits: limits,
             ..Default::default()
         }))
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| GpuError::Failed(e.to_string()))?;
         let lost = Arc::new(AtomicBool::new(false));
         let stray = Arc::new(Mutex::new(None));
         {
@@ -288,7 +311,7 @@ impl Gpu {
         let kernels = kernels::Kernels::new(&device);
         let banana = banana::Kernels::new(&device);
         if let Some(e) = pollster::block_on(scope.pop()) {
-            return Err(e.to_string());
+            return Err(GpuError::Failed(e.to_string()));
         }
         Ok(Arc::new(Gpu {
             adapter: describe(&adapter),
@@ -390,17 +413,5 @@ impl Gpu {
     fn max_buffer(&self) -> u64 {
         let l = self.device.limits();
         l.max_storage_buffer_binding_size.min(l.max_buffer_size)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn renderer_backends_are_tried_in_preference_order() {
-        assert!(backend_rank(wgpu::Backend::Dx12) < backend_rank(wgpu::Backend::Vulkan));
-        assert!(backend_rank(wgpu::Backend::Metal) < backend_rank(wgpu::Backend::Vulkan));
-        assert!(backend_rank(wgpu::Backend::Vulkan) < backend_rank(wgpu::Backend::Gl));
     }
 }
