@@ -459,6 +459,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Elija un color: se aplica en el cursor.",
     ),
     ("Choose Active…", "Elegir activo…"),
+    ("Choose the correct file:", "Elige el archivo correcto:"),
     (
         "Choose the language of BananaV's interface. You can change it later in Options › Preferences › Language.",
         "Elija el idioma de la interfaz de BananaV. Podrá cambiarlo más tarde en Opciones › Preferencias › Idioma.",
@@ -627,6 +628,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "No se pudieron guardar los marcadores y regiones de {}: {}",
     ),
     ("Could not save: {}", "No se pudo guardar: {}"),
+    (
+        "Could not search the folders: {}",
+        "No se han podido buscar las carpetas: {}",
+    ),
     (
         "Could not store the layout.",
         "No se pudo almacenar el diseño.",
@@ -1382,8 +1387,8 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Localizar archivos multimedia perdidos",
     ),
     (
-        "Locate the missing files, or search a folder for matching file names.",
-        "Localiza los archivos perdidos o busca en una carpeta por sus nombres.",
+        "Locate the missing files, or search a folder and its subfolders.",
+        "Localiza los archivos perdidos o busca en una carpeta y sus subcarpetas.",
     ),
     ("Lock", "Bloquear"),
     ("Lock Envelopes to Events", "Bloquear envolventes a eventos"),
@@ -2139,6 +2144,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Search Media Bins…", "Buscar en las carpetas de medios…"),
     ("Search plug-ins", "Buscar complementos"),
     ("Search Results", "Resultados de la búsqueda"),
+    ("Searching the folders…", "Buscando en las carpetas…"),
     ("Seconds", "Segundos"),
     ("Select", "Seleccionar"),
     (
@@ -2183,6 +2189,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "Select the first numbered picture of the image sequence.",
         "Selecciona la primera imagen numerada de la secuencia.",
+    ),
+    (
+        "Select the saved .bvproj to play the nested project. If you do not have one yet, open the .veg separately and save it as a BananaV project.",
+        "Selecciona el .bvproj guardado para reproducir el proyecto anidado. Si aún no lo tienes, abre el .veg por separado y guárdalo como proyecto de BananaV.",
     ),
     (
         "Select Timeline Events",
@@ -2411,6 +2421,14 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Es posible que algunos reproductores de CD no reproduzcan un disco que no empiece en la pista 1.",
     ),
     (
+        "Some file names have multiple or conflicting matches. Choose the correct file.",
+        "Algunos nombres tienen varias coincidencias o conflictos. Elige el archivo correcto.",
+    ),
+    (
+        "Some folders could not be searched completely. Choose matches manually.",
+        "No se han podido buscar todas las carpetas por completo. Elige las coincidencias manualmente.",
+    ),
+    (
         "Some missing files share a name. Locate them individually.",
         "Algunos archivos perdidos tienen el mismo nombre. Localízalos individualmente.",
     ),
@@ -2548,6 +2566,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "La vista previa dinámica en RAM contiene {} de {} fotogramas (Opciones › Preferencias › Vídeo: máximo de vista previa dinámica en RAM).",
     ),
     (
+        "The folder search stopped unexpectedly.",
+        "La búsqueda en carpetas se ha interrumpido inesperadamente.",
+    ),
+    (
         "The look applies with a view transform, in 32-bit floating point (full range) compositing in linear light.",
         "El aspecto se aplica con una transformación de vista, en composición de coma flotante de 32 bits (rango completo) en luz lineal.",
     ),
@@ -2586,6 +2608,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "The plug-ins marked with a star",
         "Los complementos marcados con una estrella",
+    ),
+    (
+        "The project changed. Search again.",
+        "El proyecto ha cambiado. Vuelve a buscar.",
     ),
     (
         "The project has unsaved changes.",

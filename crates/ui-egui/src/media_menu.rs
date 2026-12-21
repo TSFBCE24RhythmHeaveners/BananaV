@@ -398,6 +398,13 @@ impl BananaApp {
     /// Reconnect a moved file, keeping its identity, name, markers and
     /// editing settings. Unlike Replace, a numbered sequence stays a sequence.
     pub(crate) fn relink_media_file(&mut self, id: MediaId, path: &Path) -> Result<(), String> {
+        if path
+            .extension()
+            .and_then(|ext| ext.to_str())
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("veg"))
+        {
+            return Err(tr("Select the saved .bvproj to play the nested project. If you do not have one yet, open the .veg separately and save it as a BananaV project.").into());
+        }
         let Some(old) = self.project().media(id).cloned() else {
             return Err(tr("The media is no longer in the project.").into());
         };

@@ -13,5 +13,8 @@ layer = 7
 [dependencies]
 bv-ui-egui.workspace = true
 
+[build-dependencies]
+cc = "1"
+
 [lints]
 workspace = true

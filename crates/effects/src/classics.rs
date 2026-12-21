@@ -151,7 +151,10 @@ fn chroma_keyer(s: &Vals, g: &Grid, src: &Buf) -> Buf {
                 }
             }
             if show {
-                [m, m, m, m]
+                // Multiply (Mask) passes the lower track through transparent
+                // pixels. Show black over keyed pixels, retaining the source
+                // coverage and any additional coverage from the blur.
+                [m, m, m, c[3].max(m)]
             } else {
                 [c[0] * m, c[1] * m, c[2] * m, m]
             }
@@ -279,6 +282,20 @@ mod tests {
 
     fn flat(c: [f32; 4]) -> Buf {
         Buf::solid([0, 0, 32, 18], c)
+    }
+
+    #[test]
+    fn shown_key_is_black_over_green_and_clear_outside_the_source() {
+        let settings = vals(
+            Kind::ChromaKeyer,
+            &[("showMask", &[1.0]), ("color", &[0.0, 1.0, 0.0])],
+        );
+        let shown = |c| chroma_keyer(&settings, &grid(), &flat(c)).at(2, 2);
+        assert_eq!(shown([0.0, 1.0, 0.0, 1.0]), [0.0, 0.0, 0.0, 1.0]);
+        assert_eq!(shown([0.0; 4]), [0.0; 4]);
+        let edge = shown([0.1, 0.9, 0.1, 1.0]);
+        assert!(edge[0] > 0.0 && edge[0] < 1.0);
+        assert_eq!(edge, [edge[0], edge[0], edge[0], 1.0]);
     }
 
     #[test]

@@ -1584,7 +1584,8 @@ fn kit_key_apply(@builtin(global_invocation_id) id: vec3<u32>) {
         }
     }
     if P.j.y != 0u {
-        dst[o] = vec4<f32>(m);
+        // Show the matte over the source coverage, as in classics.rs.
+        dst[o] = vec4<f32>(m, m, m, max(c.w, m));
     } else {
         dst[o] = vec4<f32>(c.xyz * m, m);
     }

@@ -2490,6 +2490,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Escolha a entrada MIDI dele para aprender com ela.",
     ),
     ("Choose its MIDI ports", "Escolha as portas MIDI dele"),
+    ("Choose the correct file:", "Escolha o arquivo correto:"),
     (
         "Choose the language of BananaV's interface. You can change it later in Options › Preferences › Language.",
         "Escolha o idioma da interface do BananaV. Você pode mudá-lo depois em Opções › Preferências › Idioma.",
@@ -3184,6 +3185,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Não foi possível salvar os atalhos: {}",
     ),
     ("Could not save: {}", "Não foi possível salvar: {}"),
+    (
+        "Could not search the folders: {}",
+        "Não foi possível pesquisar nas pastas: {}",
+    ),
     (
         "Could not start recording: {}",
         "Não foi possível começar a gravar: {}",
@@ -7429,8 +7434,8 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Locate", "Localizar"),
     ("Locate Missing Media", "Localizar mídias ausentes"),
     (
-        "Locate the missing files, or search a folder for matching file names.",
-        "Localize os arquivos ausentes ou procure em uma pasta pelos mesmos nomes.",
+        "Locate the missing files, or search a folder and its subfolders.",
+        "Localize os arquivos ausentes ou pesquise em uma pasta e suas subpastas.",
     ),
     ("Location", "Local"),
     ("Location 1", "Local 1"),
@@ -10585,6 +10590,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Selecionar a orientação do olho de peixe direito na sua filmagem bruta.",
     ),
     (
+        "Select the saved .bvproj to play the nested project. If you do not have one yet, open the .veg separately and save it as a BananaV project.",
+        "Selecione o .bvproj salvo para reproduzir o projeto aninhado. Se ainda não o tiver, abra o .veg separadamente e salve-o como projeto do BananaV.",
+    ),
+    (
         "Select the target 3D frame format.",
         "Selecione o formato 3D de destino.",
     ),
@@ -11416,6 +11425,14 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "Some CD players may not play a disc that does not start at track 1.",
         "Alguns aparelhos de CD podem não tocar um disco que não começa na faixa 1.",
+    ),
+    (
+        "Some file names have multiple or conflicting matches. Choose the correct file.",
+        "Alguns nomes de arquivos têm várias correspondências ou conflitos. Escolha o arquivo correto.",
+    ),
+    (
+        "Some folders could not be searched completely. Choose matches manually.",
+        "Não foi possível pesquisar algumas pastas completamente. Escolha as correspondências manualmente.",
     ),
     (
         "Some missing files share a name. Locate them individually.",
@@ -12625,6 +12642,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "O clarão de uma arma: núcleo, chama, jatos e fumaça.",
     ),
     (
+        "The folder search stopped unexpectedly.",
+        "A pesquisa nas pastas foi interrompida inesperadamente.",
+    ),
+    (
         "The font's own spacing between pairs of letters, as in AV or To.",
         "O espaçamento próprio da fonte entre pares de letras, como em AV ou To.",
     ),
@@ -13414,6 +13435,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "O processador compõe o vídeo.",
     ),
     ("the project", "o projeto"),
+    (
+        "The project changed. Search again.",
+        "O projeto mudou. Pesquise novamente.",
+    ),
     (
         "The project has no closed captions.",
         "O projeto não tem legendas ocultas.",

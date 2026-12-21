@@ -1806,7 +1806,8 @@ blocks, laid back; `radially_pixelated`), Tiny Planet (an inverse
 stereographic projection, `planet`), Chroma Keyer (`classics.rs`: an
 RGB and HSL distance from an RGB key through the thresholds, the mask
 blurred by a Gaussian 1⁄255 at its radius, blue or green spill held
-under the next channel, the mask shown white), Bump Map (the bump
+under the next channel, Show mask only draws grayscale over the source
+coverage so black hides the lower track in Multiply (Mask)), Bump Map (the bump
 channel's 3 × 3 differences as the surface, a directional, spot or omni
 light at a 3D Source, `Spec::Triple`, VEGAS's diffuse and specular
 sum; the compositor's too) and Fill Light (each pixel's BT.601 luma
@@ -2754,7 +2755,11 @@ changes?" when it has unsaved changes (`BananaApp::request`).
 When a project opens with missing media, `missing_media.rs` lists its
 unavailable file paths in a separate window. A file can be located with
 the file picker, or files of the same names can be found in a chosen
-folder. Relinking probes the replacement and preserves media ids, event
+folder and its subfolders, using a cancellable background scan. For nested
+`.veg` references the picker and scan target the saved `.bvproj` with the
+same stem, since the nested reader requires a native project. Unique
+matches are reconnected automatically; ambiguous or incomplete search
+results show their full paths for a manual choice. Relinking probes the replacement and preserves media ids, event
 positions and takes; continuing offline leaves the project untouched.
 The Project Media shortcut menu can open the window again.
 
