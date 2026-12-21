@@ -1,0 +1,44 @@
+name: DeepSeek AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get PR Diff and Call DeepSeek API
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Grab the code changes from the pull request
+          DIFF=$(git diff origin/${{ github.base_ref }}...HEAD)
+
+          # Send the diff to DeepSeek's OpenAI-compatible API
+          RESPONSE=$(curl -s https://deepseek.com \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $DEEPSEEK_API_KEY" \
+            -d "$(jq -n --arg diff "$DIFF" '{
+              model: "deepseek-chat",
+              messages: [
+                {role: "system", content: "You are a senior developer. Review this git diff concisely for bugs and improvements."},
+                {role: "user", content: $diff}
+              ]
+            }')")
+
+          # Extract the AI's reply
+          REVIEW=$(echo "$RESPONSE" | jq -r '.choices[0].message.content')
+
+          # Post the review as a comment on the Pull Request
+          gh pr comment ${{ github.event.pull_request.number }} --body "$REVIEW"
