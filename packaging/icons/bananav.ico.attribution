@@ -5,6 +5,7 @@ source:       original work
 license:      GPL-3.0-or-later
 license-file: LICENSE
 added:        2026-11-04 by @acasoq-web
-notes:        bananav.png at each size. Used by the Windows installer and its
-              shortcuts (packaging/windows/bananav.iss).
+notes:        bananav.png at each size. Embedded in the Windows executable
+              (apps/bananav/bananav.rc) and used by the installer, shortcuts
+              and project association (packaging/windows/bananav.iss).
               The name and the logo as marks: TRADEMARKS.md (draft).

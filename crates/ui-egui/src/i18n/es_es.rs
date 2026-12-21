@@ -459,6 +459,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Elija un color: se aplica en el cursor.",
     ),
     ("Choose Active…", "Elegir activo…"),
+    ("Choose the correct file:", "Elige el archivo correcto:"),
     (
         "Choose the language of BananaV's interface. You can change it later in Options › Preferences › Language.",
         "Elija el idioma de la interfaz de BananaV. Podrá cambiarlo más tarde en Opciones › Preferencias › Idioma.",
@@ -559,6 +560,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Constant bit rate (CBR)", "Tasa de bits constante (CBR)"),
     ("Constant quality", "Calidad constante"),
     ("Contents and Index", "Contenido e índice"),
+    ("Continue Offline", "Continuar sin los archivos"),
     ("Copy", "Copiar"),
     (
         "Copy a snapshot to compare it here.",
@@ -626,6 +628,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "No se pudieron guardar los marcadores y regiones de {}: {}",
     ),
     ("Could not save: {}", "No se pudo guardar: {}"),
+    (
+        "Could not search the folders: {}",
+        "No se han podido buscar las carpetas: {}",
+    ),
     (
         "Could not store the layout.",
         "No se pudo almacenar el diseño.",
@@ -1375,6 +1381,15 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ),
     ("List", "Lista"),
     ("Listening…", "Escuchando…"),
+    ("Locate", "Localizar"),
+    (
+        "Locate Missing Media",
+        "Localizar archivos multimedia perdidos",
+    ),
+    (
+        "Locate the missing files, or search a folder and its subfolders.",
+        "Localiza los archivos perdidos o busca en una carpeta y sus subcarpetas.",
+    ),
     ("Lock", "Bloquear"),
     ("Lock Envelopes to Events", "Bloquear envolventes a eventos"),
     ("Lock Event", "Bloquear evento"),
@@ -1669,6 +1684,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Ningún archivo de esa carpeta tiene el nombre de un archivo de vídeo del proyecto.",
     ),
     ("No filter packages yet.", "Aún no hay paquetes de filtros."),
+    (
+        "No matching media files were found in this folder.",
+        "No se han encontrado archivos multimedia coincidentes en esta carpeta.",
+    ),
     (
         "No OFX plug-ins found.",
         "No se encontraron complementos OFX.",
@@ -2120,10 +2139,12 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Rastreo: arrastre para avanzar desde el cursor, cuanto más lejos más rápido · doble clic: velocidad normal 1",
     ),
     ("Search", "Buscar"),
+    ("Search Folder", "Buscar en carpeta"),
     ("Search Media Bins", "Buscar en las carpetas de medios"),
     ("Search Media Bins…", "Buscar en las carpetas de medios…"),
     ("Search plug-ins", "Buscar complementos"),
     ("Search Results", "Resultados de la búsqueda"),
+    ("Searching the folders…", "Buscando en las carpetas…"),
     ("Seconds", "Segundos"),
     ("Select", "Seleccionar"),
     (
@@ -2165,6 +2186,14 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Select Loop Region", "Seleccionar región de bucle"),
     ("Select Parent Media", "Seleccionar medios originales"),
     ("Select Right Half", "Seleccionar mitad derecha"),
+    (
+        "Select the first numbered picture of the image sequence.",
+        "Selecciona la primera imagen numerada de la secuencia.",
+    ),
+    (
+        "Select the saved .bvproj to play the nested project. If you do not have one yet, open the .veg separately and save it as a BananaV project.",
+        "Selecciona el .bvproj guardado para reproducir el proyecto anidado. Si aún no lo tienes, abre el .veg por separado y guárdalo como proyecto de BananaV.",
+    ),
     (
         "Select Timeline Events",
         "Seleccionar eventos de la línea de tiempo",
@@ -2391,6 +2420,18 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Some CD players may not play a disc that does not start at track 1.",
         "Es posible que algunos reproductores de CD no reproduzcan un disco que no empiece en la pista 1.",
     ),
+    (
+        "Some file names have multiple or conflicting matches. Choose the correct file.",
+        "Algunos nombres tienen varias coincidencias o conflictos. Elige el archivo correcto.",
+    ),
+    (
+        "Some folders could not be searched completely. Choose matches manually.",
+        "No se han podido buscar todas las carpetas por completo. Elige las coincidencias manualmente.",
+    ),
+    (
+        "Some missing files share a name. Locate them individually.",
+        "Algunos archivos perdidos tienen el mismo nombre. Localízalos individualmente.",
+    ),
     ("Sort by", "Ordenar por"),
     ("Sort by format", "Ordenar por formato"),
     ("Sort by name", "Ordenar por nombre"),
@@ -2525,8 +2566,16 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "La vista previa dinámica en RAM contiene {} de {} fotogramas (Opciones › Preferencias › Vídeo: máximo de vista previa dinámica en RAM).",
     ),
     (
+        "The folder search stopped unexpectedly.",
+        "La búsqueda en carpetas se ha interrumpido inesperadamente.",
+    ),
+    (
         "The look applies with a view transform, in 32-bit floating point (full range) compositing in linear light.",
         "El aspecto se aplica con una transformación de vista, en composición de coma flotante de 32 bits (rango completo) en luz lineal.",
+    ),
+    (
+        "The media is no longer in the project.",
+        "El archivo multimedia ya no está en el proyecto.",
     ),
     (
         "The next picture appears through the first one.",
@@ -2561,6 +2610,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Los complementos marcados con una estrella",
     ),
     (
+        "The project changed. Search again.",
+        "El proyecto ha cambiado. Vuelve a buscar.",
+    ),
+    (
         "The project has unsaved changes.",
         "El proyecto tiene cambios sin guardar.",
     ),
@@ -2575,6 +2628,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "The project's video settings now match {}: {}×{}, {}.",
         "Los ajustes de vídeo del proyecto ahora coinciden con {}: {}×{}, {}.",
+    ),
+    (
+        "The selected file does not have the required audio or video streams.",
+        "El archivo seleccionado no contiene las pistas de audio o vídeo necesarias.",
     ),
     ("The timeline is empty.", "La línea de tiempo está vacía."),
     (

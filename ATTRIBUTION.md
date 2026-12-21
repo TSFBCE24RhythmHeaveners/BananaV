@@ -18,6 +18,7 @@ logo as marks are covered by [TRADEMARKS.md](TRADEMARKS.md) (a draft).
 | `packaging/icons/bananav-logo.svg` | @acasoq-web, BananaV's owner | Original work: the logo on its dark square | GPL-3.0-or-later; the mark: TRADEMARKS.md |
 | `packaging/icons/bananav-logo-transparent.svg` | @acasoq-web, BananaV's owner | Original work: the logo on a transparent background | GPL-3.0-or-later; the mark: TRADEMARKS.md |
 | `packaging/icons/bananav.png` | @acasoq-web, BananaV's owner | Rendered from `bananav-icon.svg` at 256 px (the AppImage's and the main window's icon) | GPL-3.0-or-later; the mark: TRADEMARKS.md |
+| `packaging/icons/bananav.ico` | @acasoq-web, BananaV's owner | Windows executable, installer, shortcut and project icon rendered from `bananav.png` at 16 to 256 px | GPL-3.0-or-later; the mark: TRADEMARKS.md |
 | `docs/brand/bananav-icon.svg`, `bananav-logo.svg`, `bananav-logo-transparent.svg`, `bananav.png` | @acasoq-web, BananaV's owner | Copies of the files in `packaging/icons`, for the README and the website | GPL-3.0-or-later; the mark: TRADEMARKS.md |
 | `docs/brand/social-preview.svg` | @acasoq-web, BananaV's owner (logo); BananaV contributors (layout) | Original work: the logo, the name and a line of text set in Inter (OFL-1.1, not embedded) | GPL-3.0-or-later; the mark: TRADEMARKS.md |
 | `docs/brand/social-preview.png` | @acasoq-web, BananaV's owner (logo); BananaV contributors (layout) | Rendered from `social-preview.svg` (GitHub's social preview, 1280 × 640) | GPL-3.0-or-later; the mark: TRADEMARKS.md |

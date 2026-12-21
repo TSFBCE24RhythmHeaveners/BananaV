@@ -2490,6 +2490,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Escolha a entrada MIDI dele para aprender com ela.",
     ),
     ("Choose its MIDI ports", "Escolha as portas MIDI dele"),
+    ("Choose the correct file:", "Escolha o arquivo correto:"),
     (
         "Choose the language of BananaV's interface. You can change it later in Options › Preferences › Language.",
         "Escolha o idioma da interface do BananaV. Você pode mudá-lo depois em Opções › Preferências › Idioma.",
@@ -2966,6 +2967,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ),
     ("Contents", "Sumário"),
     ("Contents and Index", "Sumário e índice"),
+    ("Continue Offline", "Continuar offline"),
     ("Contour (drop middle)", "Contorno (sem médios)"),
     ("Contour Rainbow", "Arco-íris em contornos"),
     ("Contours", "Contornos"),
@@ -3183,6 +3185,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Não foi possível salvar os atalhos: {}",
     ),
     ("Could not save: {}", "Não foi possível salvar: {}"),
+    (
+        "Could not search the folders: {}",
+        "Não foi possível pesquisar nas pastas: {}",
+    ),
     (
         "Could not start recording: {}",
         "Não foi possível começar a gravar: {}",
@@ -7427,6 +7433,11 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Living Room", "Sala de estar"),
     ("Load", "Carregar"),
     ("Locate", "Localizar"),
+    ("Locate Missing Media", "Localizar mídias ausentes"),
+    (
+        "Locate the missing files, or search a folder and its subfolders.",
+        "Localize os arquivos ausentes ou pesquise em uma pasta e suas subpastas.",
+    ),
     ("Location", "Local"),
     ("Location 1", "Local 1"),
     ("Location 2", "Local 2"),
@@ -8534,6 +8545,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Sem brilho, um brilho espalhado em volta da imagem, um por dentro da borda, um rente à borda, ou um em volta e por dentro.",
     ),
     ("No Ink", "Sem tinta"),
+    (
+        "No matching media files were found in this folder.",
+        "Nenhum arquivo de mídia correspondente foi encontrado nesta pasta.",
+    ),
     (
         "No media on this device.",
         "Nenhuma mídia neste dispositivo.",
@@ -10443,6 +10458,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Search all the media for those that meet:",
         "Pesquisar em todas as mídias as que atendem a:",
     ),
+    ("Search Folder", "Pesquisar pasta"),
     ("Search for", "Procurar por"),
     (
         "Search in {} and the bins in it for media that meet:",
@@ -10572,12 +10588,20 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Selecione primeiro os eventos a aninhar.",
     ),
     (
+        "Select the first numbered picture of the image sequence.",
+        "Selecione a primeira imagem numerada da sequência.",
+    ),
+    (
         "Select the orientation of the left fisheye in your raw footage.",
         "Selecionar a orientação do olho de peixe esquerdo na sua filmagem bruta.",
     ),
     (
         "Select the orientation of the right fisheye in your raw footage.",
         "Selecionar a orientação do olho de peixe direito na sua filmagem bruta.",
+    ),
+    (
+        "Select the saved .bvproj to play the nested project. If you do not have one yet, open the .veg separately and save it as a BananaV project.",
+        "Selecione o .bvproj salvo para reproduzir o projeto aninhado. Se ainda não o tiver, abra o .veg separadamente e salve-o como projeto do BananaV.",
     ),
     (
         "Select the target 3D frame format.",
@@ -11411,6 +11435,18 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "Some CD players may not play a disc that does not start at track 1.",
         "Alguns aparelhos de CD podem não tocar um disco que não começa na faixa 1.",
+    ),
+    (
+        "Some file names have multiple or conflicting matches. Choose the correct file.",
+        "Alguns nomes de arquivos têm várias correspondências ou conflitos. Escolha o arquivo correto.",
+    ),
+    (
+        "Some folders could not be searched completely. Choose matches manually.",
+        "Não foi possível pesquisar algumas pastas completamente. Escolha as correspondências manualmente.",
+    ),
+    (
+        "Some missing files share a name. Locate them individually.",
+        "Alguns arquivos ausentes têm o mesmo nome. Localize-os individualmente.",
     ),
     (
         "Some of these events are grouped with events left out, or are on tracks with effects, envelopes, motion or a compositing mode of their own, which will no longer apply to them. Create the nested timeline anyway?",
@@ -12616,6 +12652,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "O clarão de uma arma: núcleo, chama, jatos e fumaça.",
     ),
     (
+        "The folder search stopped unexpectedly.",
+        "A pesquisa nas pastas foi interrompida inesperadamente.",
+    ),
+    (
         "The font's own spacing between pairs of letters, as in AV or To.",
         "O espaçamento próprio da fonte entre pares de letras, como em AV ou To.",
     ),
@@ -12934,6 +12974,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "the media has no such stream",
         "a mídia não tem esse stream",
+    ),
+    (
+        "The media is no longer in the project.",
+        "A mídia não está mais no projeto.",
     ),
     ("The Middle", "O meio"),
     (
@@ -13402,6 +13446,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ),
     ("the project", "o projeto"),
     (
+        "The project changed. Search again.",
+        "O projeto mudou. Pesquise novamente.",
+    ),
+    (
         "The project has no closed captions.",
         "O projeto não tem legendas ocultas.",
     ),
@@ -13576,6 +13624,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "The selected events' media have no captions.",
         "A mídia dos eventos escolhidos não tem legendas.",
+    ),
+    (
+        "The selected file does not have the required audio or video streams.",
+        "O arquivo selecionado não tem os streams de áudio ou vídeo necessários.",
     ),
     (
         "The settings an agent's program takes to start BananaV's MCP server (Claude Desktop's \"mcpServers\"), with this BananaV's path.",

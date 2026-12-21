@@ -2650,6 +2650,7 @@ impl BananaApp {
                 self.cursor = Tick::ZERO;
                 self.fit_timeline = true;
                 self.find_proxies();
+                self.offer_missing_media();
                 if !mends.is_empty() {
                     self.report_error(said_mends(&mends));
                 }
@@ -2660,7 +2661,7 @@ impl BananaApp {
 
     /// A project made from another program's file (File › Import ›
     /// OpenTimelineIO): open as a new one, not saved yet.
-    pub(crate) fn open_imported(&mut self, p: Project) {
+    pub(crate) fn open_imported(&mut self, p: Project, missing: &[String]) {
         self.stop();
         self.closing_project();
         self.history.reset(p.clone());
@@ -2670,6 +2671,7 @@ impl BananaApp {
         self.cursor = Tick::ZERO;
         self.fit_timeline = true;
         self.find_proxies();
+        self.offer_missing_media_names(missing);
     }
 
     pub(crate) fn save(&mut self, save_as: bool) -> bool {
@@ -3218,7 +3220,17 @@ impl BananaApp {
             }
             Some(1) => {
                 self.confirm = None;
+                let keep_open = !matches!(&pending, Pending::Exit);
                 self.perform(pending);
+                if keep_open {
+                    // A native picker or an owned dialog can have taken
+                    // focus while changing projects. Restore the main window.
+                    ctx.send_viewport_cmd_to(
+                        egui::ViewportId::ROOT,
+                        egui::ViewportCommand::Minimized(false),
+                    );
+                    ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+                }
             }
             Some(_) => self.confirm = None,
             None => {}

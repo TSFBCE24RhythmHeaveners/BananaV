@@ -68,6 +68,26 @@ jobs:
           RUSTFLAGS: -C target-feature=+crt-static
         # With the command line's console program (bananav-cli.exe).
         run: cargo build --release -p bananav -p bananav-cli
+      - name: Check the executable's embedded icon
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          function Get-IconPixels($file) {
+            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path $file).Path)
+            $bitmap = $icon.ToBitmap()
+            $stream = [System.IO.MemoryStream]::new()
+            try {
+              $bitmap.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+              [Convert]::ToBase64String($stream.ToArray())
+            } finally {
+              $stream.Dispose()
+              $bitmap.Dispose()
+              $icon.Dispose()
+            }
+          }
+          if ((Get-IconPixels 'target/release/bananav.exe') -cne (Get-IconPixels 'packaging/icons/bananav.ico')) {
+            throw 'The packaged executable does not have the BananaV icon.'
+          }
       - name: The 32-bit bridge
         if: matrix.arch == 'x64'
         env:

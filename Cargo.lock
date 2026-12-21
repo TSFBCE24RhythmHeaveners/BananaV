@@ -434,6 +434,7 @@ name = "bananav"
 version = "0.4.0"
 dependencies = [
  "bv-ui-egui",
+ "cc",
 ]
 
 [[package]]

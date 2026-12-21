@@ -199,6 +199,7 @@ impl BananaApp {
     /// Preferences › General says to keep them ("Save active prerenders on
     /// project close").
     pub(crate) fn closing_project(&mut self) {
+        self.dialogs.missing_media = None;
         // The parent timelines waiting go with it (they were saved).
         self.parent_timelines.clear();
         self.engine.cancel_prerender();
