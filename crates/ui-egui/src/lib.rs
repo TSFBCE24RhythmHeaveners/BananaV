@@ -65,6 +65,7 @@ mod media_properties;
 mod menu_dialogs;
 mod menus;
 mod midi;
+mod missing_media;
 mod modern_eq;
 mod mods;
 mod more_dialogs;

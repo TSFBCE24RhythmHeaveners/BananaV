@@ -19,6 +19,8 @@ pub struct Dialogs {
     pub rendering: Option<crate::render::progress::ProgressWindow>,
     /// File › Import › Image Sequence.
     pub image_sequence: Option<crate::sequence_dialog::ImageSequenceDialog>,
+    /// Files that could not be found when the project opened.
+    pub(crate) missing_media: Option<crate::missing_media::MissingMedia>,
     /// Project Media's Properties: a media file's.
     pub media_properties: Option<crate::media_properties::MediaPropertiesDialog>,
     /// An event's Properties (its shortcut menu's).
@@ -64,6 +66,11 @@ impl Dialogs {
         crate::render::place_new_track(app);
         app.follow_real_time_render();
         app.fx_automation_window(ctx);
+        if let Some(d) = &mut self.missing_media
+            && !d.show(ctx, app)
+        {
+            self.missing_media = None;
+        }
         if let Some(d) = &mut self.image_sequence
             && !d.show(ctx, app)
         {

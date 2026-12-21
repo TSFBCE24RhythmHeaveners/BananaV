@@ -720,7 +720,7 @@ fn open_doc(app: &mut BananaApp, mut doc: otio::Document, path: &Path) {
         }
     };
     let events = imported.project.clips().count();
-    app.open_imported(imported.project);
+    app.open_imported(imported.project, &imported.missing);
     app.settings.touch_recent(path);
     let mut message = trn!(
         events,
@@ -1034,7 +1034,7 @@ mod tests {
         assert_eq!(p.settings.frame_rate, bv_core::FrameRate::new(25, 1));
         assert!(app.project_path.is_none() && app.is_dirty());
         // File › Open opens it too.
-        app.open_imported(app.blank_project());
+        app.open_imported(app.blank_project(), &[]);
         app.open_path(path.clone());
         assert_eq!(app.project().clips().count(), 2);
         // FCPXML too; a broken file is reported, the project left as it was.

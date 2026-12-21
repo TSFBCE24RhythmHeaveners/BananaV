@@ -559,6 +559,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Constant bit rate (CBR)", "Tasa de bits constante (CBR)"),
     ("Constant quality", "Calidad constante"),
     ("Contents and Index", "Contenido e índice"),
+    ("Continue Offline", "Continuar sin los archivos"),
     ("Copy", "Copiar"),
     (
         "Copy a snapshot to compare it here.",
@@ -1375,6 +1376,15 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ),
     ("List", "Lista"),
     ("Listening…", "Escuchando…"),
+    ("Locate", "Localizar"),
+    (
+        "Locate Missing Media",
+        "Localizar archivos multimedia perdidos",
+    ),
+    (
+        "Locate the missing files, or search a folder for matching file names.",
+        "Localiza los archivos perdidos o busca en una carpeta por sus nombres.",
+    ),
     ("Lock", "Bloquear"),
     ("Lock Envelopes to Events", "Bloquear envolventes a eventos"),
     ("Lock Event", "Bloquear evento"),
@@ -1669,6 +1679,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Ningún archivo de esa carpeta tiene el nombre de un archivo de vídeo del proyecto.",
     ),
     ("No filter packages yet.", "Aún no hay paquetes de filtros."),
+    (
+        "No matching media files were found in this folder.",
+        "No se han encontrado archivos multimedia coincidentes en esta carpeta.",
+    ),
     (
         "No OFX plug-ins found.",
         "No se encontraron complementos OFX.",
@@ -2120,6 +2134,7 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Rastreo: arrastre para avanzar desde el cursor, cuanto más lejos más rápido · doble clic: velocidad normal 1",
     ),
     ("Search", "Buscar"),
+    ("Search Folder", "Buscar en carpeta"),
     ("Search Media Bins", "Buscar en las carpetas de medios"),
     ("Search Media Bins…", "Buscar en las carpetas de medios…"),
     ("Search plug-ins", "Buscar complementos"),
@@ -2165,6 +2180,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     ("Select Loop Region", "Seleccionar región de bucle"),
     ("Select Parent Media", "Seleccionar medios originales"),
     ("Select Right Half", "Seleccionar mitad derecha"),
+    (
+        "Select the first numbered picture of the image sequence.",
+        "Selecciona la primera imagen numerada de la secuencia.",
+    ),
     (
         "Select Timeline Events",
         "Seleccionar eventos de la línea de tiempo",
@@ -2391,6 +2410,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "Some CD players may not play a disc that does not start at track 1.",
         "Es posible que algunos reproductores de CD no reproduzcan un disco que no empiece en la pista 1.",
     ),
+    (
+        "Some missing files share a name. Locate them individually.",
+        "Algunos archivos perdidos tienen el mismo nombre. Localízalos individualmente.",
+    ),
     ("Sort by", "Ordenar por"),
     ("Sort by format", "Ordenar por formato"),
     ("Sort by name", "Ordenar por nombre"),
@@ -2529,6 +2552,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
         "El aspecto se aplica con una transformación de vista, en composición de coma flotante de 32 bits (rango completo) en luz lineal.",
     ),
     (
+        "The media is no longer in the project.",
+        "El archivo multimedia ya no está en el proyecto.",
+    ),
+    (
         "The next picture appears through the first one.",
         "La imagen siguiente aparece a través de la primera.",
     ),
@@ -2575,6 +2602,10 @@ pub(super) const ENTRIES: &[(&str, &str)] = &[
     (
         "The project's video settings now match {}: {}×{}, {}.",
         "Los ajustes de vídeo del proyecto ahora coinciden con {}: {}×{}, {}.",
+    ),
+    (
+        "The selected file does not have the required audio or video streams.",
+        "El archivo seleccionado no contiene las pistas de audio o vídeo necesarias.",
     ),
     ("The timeline is empty.", "La línea de tiempo está vacía."),
     (

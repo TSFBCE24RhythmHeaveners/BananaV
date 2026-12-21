@@ -505,7 +505,7 @@ pub(crate) fn open(app: &mut BananaApp, path: &Path) {
     let folders = app.settings.prefs.vst_folders.clone();
     let not_installed = crate::vst::find_wanted(&mut imported.project, &folders);
     let events = imported.project.clips().count();
-    app.open_imported(imported.project);
+    app.open_imported(imported.project, &imported.missing);
     app.settings.touch_recent(path);
     let mut message = trn!(
         events,

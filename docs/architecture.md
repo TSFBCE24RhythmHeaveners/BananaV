@@ -2751,6 +2751,13 @@ writing its defaults over it. A project is replaced (New, Open, the
 Explorer's double-click, an import of a project) only after "Save
 changes?" when it has unsaved changes (`BananaApp::request`).
 
+When a project opens with missing media, `missing_media.rs` lists its
+unavailable file paths in a separate window. A file can be located with
+the file picker, or files of the same names can be found in a chosen
+folder. Relinking probes the replacement and preserves media ids, event
+positions and takes; continuing offline leaves the project untouched.
+The Project Media shortcut menu can open the window again.
+
 The autosave copy (`autosave.rs`) is only of changes not saved: a save,
 the project closed or replaced, or a tick that finds it unchanged deletes
 it. Each session holds a lock beside its copy (`File::try_lock`) while it

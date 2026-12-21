@@ -239,6 +239,13 @@ pub(crate) fn media_menu(ui: &mut Ui, app: &mut BananaApp, m: &MediaInfo, at: eg
         app.replace_media_dialog(id);
         ui.close();
     }
+    if own
+        && path.as_ref().is_some_and(|p| !p.is_file())
+        && icon_item(ui, tr("Locate Missing Media"), None, "", true)
+    {
+        app.offer_missing_media();
+        ui.close();
+    }
     if icon_item(ui, tr("Refresh"), None, "", true) {
         app.refresh_media(&targets);
         ui.close();
@@ -381,6 +388,49 @@ impl BananaApp {
         self.modify(|p| {
             if let Some(m) = p.media.iter_mut().find(|m| m.id == id) {
                 take_file(m, new);
+            }
+        });
+        self.engine.release_media();
+        self.engine.refresh_thumbnails();
+        Ok(())
+    }
+
+    /// Reconnect a moved file, keeping its identity, name, markers and
+    /// editing settings. Unlike Replace, a numbered sequence stays a sequence.
+    pub(crate) fn relink_media_file(&mut self, id: MediaId, path: &Path) -> Result<(), String> {
+        let Some(old) = self.project().media(id).cloned() else {
+            return Err(tr("The media is no longer in the project.").into());
+        };
+        let at = path.to_string_lossy();
+        let new = if let Some(sequence) = old.sequence {
+            // The sequence reader adds the count to the first number.
+            let valid = bv_timeline::ImageSequence::number_of(&at)
+                .is_some_and(|(_, _, n)| n.checked_add(u64::from(sequence.count)).is_some());
+            if !valid {
+                return Err(tr("Select the first numbered picture of the image sequence.").into());
+            }
+            let rate = old
+                .video
+                .map_or(self.project().settings.frame_rate, |v| v.frame_rate);
+            Engine::probe_sequence(&at, sequence.count, rate)
+        } else {
+            Engine::probe_file(&at)
+        }
+        .map_err(|e| crate::media_files::error_text(&e))?;
+        if (old.video.is_some() && new.video.is_none())
+            || (old.audio.is_some() && new.audio.is_none())
+            || old.extra_audio.len() > new.extra_audio.len()
+        {
+            return Err(
+                tr("The selected file does not have the required audio or video streams.").into(),
+            );
+        }
+        self.modify(|p| {
+            if let Some(m) = p.media.iter_mut().find(|m| m.id == id) {
+                take_file(m, new);
+                m.name = old.name;
+                m.markers = old.markers;
+                m.layer = old.layer;
             }
         });
         self.engine.release_media();
